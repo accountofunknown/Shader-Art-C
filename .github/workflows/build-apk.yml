@@ -1,6 +1,6 @@
 name: Build SHADER ART debug APK
 
-# Builds the debug APK from SHADER-ART-v0.03.zip (placed at the repository root). If several SHADER-ART-v*.zip files are
+# Builds the debug APK from SHADER-ART-v0.04.zip (placed at the repository root). If several SHADER-ART-v*.zip files are
 # present, the highest version is used, so uploading a newer ZIP next to an older one just works.
 # Run it automatically on every push, or manually: Actions tab -> "Build SHADER ART debug APK" -> Run workflow.
 on:
@@ -41,7 +41,7 @@ jobs:
           fi
           SETTINGS="$(find "$SEARCH_DIR" -maxdepth 4 -type f -name 'settings.gradle.kts' -not -path '*/node_modules/*' -not -path '*/.git/*' -print -quit)"
           if [ -z "$SETTINGS" ]; then
-            echo "::error::Could not find settings.gradle.kts. Put SHADER-ART-v0.03.zip in the repository root (next to the .github folder)."
+            echo "::error::Could not find settings.gradle.kts. Put SHADER-ART-v0.04.zip in the repository root (next to the .github folder)."
             exit 1
           fi
           ROOT="$(cd "$(dirname "$SETTINGS")" && pwd)"
@@ -124,14 +124,14 @@ jobs:
             "$AAPT2" dump permissions "$APK" | grep -i 'uses-permission' || true
           fi
           mkdir -p "$RUNNER_TEMP/apk-out"
-          cp "$APK" "$RUNNER_TEMP/apk-out/SHADER-ART-v0.03-debug.apk"
+          cp "$APK" "$RUNNER_TEMP/apk-out/SHADER-ART-v0.04-debug.apk"
           ls -l "$RUNNER_TEMP/apk-out"
-          echo "apk=$RUNNER_TEMP/apk-out/SHADER-ART-v0.03-debug.apk" >> "$GITHUB_OUTPUT"
+          echo "apk=$RUNNER_TEMP/apk-out/SHADER-ART-v0.04-debug.apk" >> "$GITHUB_OUTPUT"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: SHADER-ART-v0.03-debug-APK
+          name: SHADER-ART-v0.04-debug-APK
           path: ${{ steps.verify.outputs.apk }}
           if-no-files-found: error
           retention-days: 30
@@ -140,7 +140,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: SHADER-ART-v0.03-reports
+          name: SHADER-ART-v0.04-reports
           path: |
             ${{ steps.locate.outputs.root }}/app/build/reports/tests/
             ${{ steps.locate.outputs.root }}/app/build/reports/lint-results-debug.html
